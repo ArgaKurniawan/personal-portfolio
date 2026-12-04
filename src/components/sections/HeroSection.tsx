@@ -93,8 +93,10 @@ export function HeroSection({
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
 
-            <button
-              type="button"
+            <a
+              href="/CV-Arga-Kurniawan.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={onDownloadCv}
               className={`group inline-flex items-center gap-3 rounded-2xl border px-7 py-4 text-sm font-semibold tracking-tight transition-all duration-300 cursor-pointer ${
                 isDark
@@ -112,7 +114,7 @@ export function HeroSection({
                     : "group-hover:translate-y-0.5"
                 }`}
               />
-            </button>
+            </a>
           </div>
 
           {/* Subtle Divider + CONNECT Social Strip */}
