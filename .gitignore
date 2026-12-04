@@ -6,3 +6,6 @@ build/
 .vite/
 *.tsbuildinfo
 *.log
+
+.vercel
+.env*
