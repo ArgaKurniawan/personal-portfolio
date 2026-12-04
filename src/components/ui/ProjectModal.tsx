@@ -19,19 +19,19 @@ export function ProjectModal({ project, isDark, onClose, onExternalAction }: Pro
       aria-modal="true"
       aria-labelledby="case-study-title"
       onClick={() => onClose()}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3 backdrop-blur-sm sm:p-6"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border p-5 sm:p-7 ${
+        className={`relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border p-4 sm:max-h-[90vh] sm:rounded-3xl sm:p-7 ${
           isDark
             ? "border-white/12 bg-[#121B14] text-[#EEF3EC] shadow-[0_30px_80px_-15px_rgba(0,0,0,0.9)]"
             : "border-[#142016]/10 bg-[#FAFCF8] text-[#142016] shadow-[0_30px_80px_-20px_rgba(20,32,22,0.35)]"
         }`}
       >
         {/* Modal Top Bar */}
-        <div className="mb-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 font-mono text-xs">
+        <div className="mb-3.5 flex items-center justify-between gap-3 sm:mb-4 sm:gap-4">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] sm:gap-2.5 sm:text-xs">
             <span className={isDark ? "text-[#8AC65A]" : "text-[#356E39]"}>
               PROJECT {selectedProject.index}
             </span>
@@ -140,22 +140,26 @@ export function ProjectModal({ project, isDark, onClose, onExternalAction }: Pro
         </div>
 
         {/* Metrics Strip */}
-        <div className="mt-4 grid grid-cols-3 gap-3">
+        <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
           {selectedProject.metrics.map((metric) => (
             <div
               key={metric.label}
-              className={`rounded-2xl border p-3.5 text-center ${
+              className={`rounded-xl border p-2.5 text-center sm:rounded-2xl sm:p-3.5 ${
                 isDark ? "border-white/8 bg-[#0D140F]" : "border-[#142016]/[0.07] bg-white"
               }`}
             >
               <p
-                className={`font-[var(--font-display)] text-lg font-extrabold sm:text-xl ${
+                className={`font-[var(--font-display)] text-base font-extrabold sm:text-xl ${
                   isDark ? "text-[#9AD16B]" : "text-[#1E3F23]"
                 }`}
               >
                 {metric.value}
               </p>
-              <p className={`mt-0.5 text-[11px] ${isDark ? "text-[#8B9C8D]" : "text-[#5A6B5C]"}`}>
+              <p
+                className={`mt-0.5 text-[10px] leading-tight sm:text-[11px] ${
+                  isDark ? "text-[#8B9C8D]" : "text-[#5A6B5C]"
+                }`}
+              >
                 {metric.label}
               </p>
             </div>
@@ -183,13 +187,13 @@ export function ProjectModal({ project, isDark, onClose, onExternalAction }: Pro
             ))}
           </div>
 
-          <div className="flex shrink-0 items-center gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:shrink-0 sm:items-center">
             {selectedProject.repoUrl.startsWith("http") ? (
               <a
                 href={selectedProject.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer sm:px-4 ${
                   isDark
                     ? "border-white/12 bg-white/[0.04] text-[#EEF3EC] hover:border-[#7BB34E]"
                     : "border-[#142016]/12 bg-white text-[#142016] hover:border-[#356E39]"
@@ -204,7 +208,7 @@ export function ProjectModal({ project, isDark, onClose, onExternalAction }: Pro
                 onClick={() =>
                   onExternalAction(`Repositori GitHub untuk ${selectedProject.title} bersifat privat atau segera dirilis.`)
                 }
-                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer sm:px-4 ${
                   isDark
                     ? "border-white/12 bg-white/[0.04] text-[#EEF3EC] hover:border-[#7BB34E]"
                     : "border-[#142016]/12 bg-white text-[#142016] hover:border-[#356E39]"
@@ -220,7 +224,7 @@ export function ProjectModal({ project, isDark, onClose, onExternalAction }: Pro
                 href={selectedProject.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer sm:px-4 ${
                   isDark
                     ? "bg-[#7BB34E] text-[#0C120D] hover:bg-[#8CC45E]"
                     : "bg-[#1E3F23] text-[#F7FAF5] hover:bg-[#356E39]"
@@ -235,7 +239,7 @@ export function ProjectModal({ project, isDark, onClose, onExternalAction }: Pro
                 onClick={() =>
                   onExternalAction(`Pratinjau langsung untuk ${selectedProject.title} akan segera hadir!`)
                 }
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer sm:px-4 ${
                   isDark
                     ? "bg-[#7BB34E] text-[#0C120D] hover:bg-[#8CC45E]"
                     : "bg-[#1E3F23] text-[#F7FAF5] hover:bg-[#356E39]"

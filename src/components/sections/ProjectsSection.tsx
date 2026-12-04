@@ -160,34 +160,34 @@ export function ProjectsSection({
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-70" />
 
                       {/* Floating Top-Left Featured Pill */}
-                      <div className="absolute top-3.5 left-3.5 flex flex-wrap items-center gap-2">
+                      <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5 sm:top-3.5 sm:left-3.5 sm:gap-2">
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-medium backdrop-blur-md ${
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium backdrop-blur-md sm:gap-1.5 sm:px-3 sm:py-1 sm:text-[11px] ${
                             isDark
                               ? "border-white/15 bg-[#0F1711]/88 text-[#B8E292]"
                               : "border-[#142016]/10 bg-[#FAFCF8]/92 text-[#1E3F23] shadow-sm"
                           }`}
                         >
-                          <Sparkles className="h-3 w-3" />
+                          <Sparkles className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
                           Featured Case Study
                         </span>
-                        <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[11px] text-white backdrop-blur-md">
+                        <span className="rounded-full border border-white/15 bg-black/55 px-2 py-0.5 font-mono text-[10px] text-white backdrop-blur-md sm:px-2.5 sm:py-1 sm:text-[11px]">
                           {project.year}
                         </span>
                       </div>
 
                       {/* Bottom-Right Quick Inspect Prompt */}
-                      <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/60 px-3 py-1.5 font-mono text-[11px] text-white opacity-95 backdrop-blur-md transition-transform duration-300 group-hover:-translate-y-0.5">
+                      <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full border border-white/20 bg-black/60 px-2.5 py-1 font-mono text-[10px] text-white opacity-95 backdrop-blur-md transition-transform duration-300 group-hover:-translate-y-0.5 sm:right-3.5 sm:bottom-3.5 sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-[11px]">
                         <span>Lihat Detail</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                       </span>
                     </div>
                   </div>
 
                   {/* Right 5 Cols: Structured Narrative & Metrics */}
-                  <div className="flex flex-col justify-between p-6 pt-3 sm:p-8 sm:pt-4 lg:col-span-5 lg:py-8 lg:pr-8 lg:pl-3">
+                  <div className="flex flex-col justify-between p-5 pt-2 sm:p-8 sm:pt-4 lg:col-span-5 lg:py-8 lg:pr-8 lg:pl-3">
                     <div>
-                      <div className="flex items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                         <span
                           className={`font-mono text-xs uppercase tracking-[0.18em] ${
                             isDark ? "text-[#8AC65A]" : "text-[#356E39]"
@@ -225,7 +225,7 @@ export function ProjectsSection({
 
                       {/* Impact Metric Mini-Grid */}
                       <div
-                        className={`mt-5 grid grid-cols-3 gap-2.5 rounded-2xl border p-3.5 ${
+                        className={`mt-5 grid grid-cols-3 gap-2 rounded-2xl border p-3 sm:gap-2.5 sm:p-3.5 ${
                           isDark
                             ? "border-white/8 bg-[#0E1510]/90"
                             : "border-[#142016]/[0.07] bg-[#F3F7EF]"
@@ -234,14 +234,14 @@ export function ProjectsSection({
                         {project.metrics.map((metric) => (
                           <div key={metric.label}>
                             <p
-                              className={`font-[var(--font-display)] text-base font-extrabold sm:text-lg ${
+                              className={`font-[var(--font-display)] text-sm font-extrabold sm:text-lg ${
                                 isDark ? "text-[#9AD16B]" : "text-[#1E3F23]"
                               }`}
                             >
                               {metric.value}
                             </p>
                             <p
-                              className={`mt-0.5 text-[11px] leading-snug ${
+                              className={`mt-0.5 text-[10px] leading-snug sm:text-[11px] ${
                                 isDark ? "text-[#88998A]" : "text-[#58695A]"
                               }`}
                             >
@@ -270,14 +270,14 @@ export function ProjectsSection({
 
                     {/* Action Footer */}
                     <div
-                      className={`mt-6 flex flex-wrap items-center gap-3 border-t pt-5 ${
+                      className={`mt-6 flex flex-wrap items-center gap-2.5 border-t pt-5 sm:gap-3 ${
                         isDark ? "border-white/10" : "border-[#142016]/10"
                       }`}
                     >
                       <button
                         type="button"
                         onClick={() => onSelectProject(project)}
-                        className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                        className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all duration-200 cursor-pointer sm:px-4 ${
                           isDark
                             ? "bg-[#7BB34E] text-[#0D160E] hover:bg-[#8CC45E]"
                             : "bg-[#1E3F23] text-[#F7FAF5] hover:bg-[#356E39]"
@@ -292,7 +292,7 @@ export function ProjectsSection({
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer sm:px-4 ${
                             isDark
                               ? "border-white/12 bg-white/[0.03] text-[#DCE6D9] hover:border-[#7BB34E]/50 hover:text-white"
                               : "border-[#142016]/12 bg-white text-[#1E3F23] hover:border-[#356E39]"
@@ -307,7 +307,7 @@ export function ProjectsSection({
                           onClick={() =>
                             onExternalAction(`Pratinjau langsung untuk ${project.title} akan segera hadir!`)
                           }
-                          className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-colors cursor-pointer sm:px-4 ${
                             isDark
                               ? "border-white/12 bg-white/[0.03] text-[#DCE6D9] hover:border-[#7BB34E]/50 hover:text-white"
                               : "border-[#142016]/12 bg-white text-[#1E3F23] hover:border-[#356E39]"

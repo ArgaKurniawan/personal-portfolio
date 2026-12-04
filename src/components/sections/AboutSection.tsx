@@ -198,7 +198,7 @@ export function AboutSection({
           </FadeInView>
 
           {/* 3-Column Numbers / Impact Strip */}
-          <div className="grid grid-cols-3 gap-3.5 sm:gap-5">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-5">
             {[
               {
                 number: "2+",
@@ -219,20 +219,22 @@ export function AboutSection({
               <FadeInView
                 key={stat.label}
                 delay={0.1 + idx * 0.05}
-                className={`rounded-3xl border p-4 transition-all duration-300 sm:p-6 ${
+                className={`rounded-2xl border p-3.5 transition-all duration-300 sm:rounded-3xl sm:p-6 ${
                   isDark
                     ? "border-white/10 bg-[#131C15]/75 hover:border-[#7BB34E]/45"
                     : "border-[#142016]/[0.08] bg-[#FAFCF8]/90 shadow-sm hover:border-[#356E39]/40"
                 }`}
               >
                 <p
-                  className={`font-[var(--font-display)] text-2xl font-extrabold tracking-tight sm:text-3xl ${
+                  className={`font-[var(--font-display)] text-xl font-extrabold tracking-tight sm:text-3xl ${
                     isDark ? "text-[#9AD16B]" : "text-[#255429]"
                   }`}
                 >
                   {stat.number}
                 </p>
-                <p className="mt-1.5 text-xs font-bold tracking-tight sm:text-sm">{stat.label}</p>
+                <p className="mt-1 text-[11px] font-bold leading-snug tracking-tight sm:mt-1.5 sm:text-sm">
+                  {stat.label}
+                </p>
                 <p
                   className={`mt-0.5 hidden font-mono text-[11px] sm:block ${
                     isDark ? "text-[#839485]" : "text-[#627364]"
@@ -292,7 +294,7 @@ export function AboutSection({
                       <Icon className="h-4.5 w-4.5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <h4 className="text-sm font-bold tracking-tight">{title}</h4>
                         <span
                           className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] ${
@@ -370,7 +372,7 @@ export function AboutSection({
 
             {/* Subtle CTA Footer inside Tech Card */}
             <div
-              className={`mt-6 flex items-center justify-between border-t pt-4 ${
+              className={`mt-6 flex flex-wrap items-center justify-between gap-2 border-t pt-4 ${
                 isDark ? "border-white/10" : "border-[#142016]/10"
               }`}
             >

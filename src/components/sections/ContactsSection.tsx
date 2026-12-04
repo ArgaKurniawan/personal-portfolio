@@ -19,6 +19,8 @@ interface ContactsSectionProps {
   contactMessage: string;
   setContactMessage: (msg: string) => void;
   contactSubmitted: boolean;
+  contactSending: boolean;
+  contactError: string | null;
   onSubmitContact: (e: React.FormEvent<HTMLFormElement>) => void;
   onResetContact: () => void;
   onNavigate: (item: NavItem) => void;
@@ -38,6 +40,8 @@ export function ContactsSection({
   contactMessage,
   setContactMessage,
   contactSubmitted,
+  contactSending,
+  contactError,
   onSubmitContact,
   onResetContact,
   onNavigate,
@@ -345,7 +349,7 @@ export function ContactsSection({
                     isDark ? "text-[#8AC65A]" : "text-[#356E39]"
                   }`}
                 >
-                  Pesan Siap Dikirim
+                  Pesan Terkirim
                 </p>
                 <h3 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
                   Terima kasih, {contactName}!
@@ -355,20 +359,19 @@ export function ContactsSection({
                     isDark ? "text-[#9BA99C]" : "text-[#4A5A4C]"
                   }`}
                 >
-                  Detail pesan mengenai <span className="font-semibold">{contactTopic}</span> telah
-                  dicatat. Saya akan meninjau pesan Anda melalui{" "}
-                  <span className="font-mono text-xs">{contactEmail}</span> atau Anda dapat langsung
-                  meneruskannya lewat aplikasi email.
+                  Pesan Anda mengenai <span className="font-semibold">{contactTopic}</span> telah
+                  berhasil dikirim ke inbox saya. Saya akan membalas melalui{" "}
+                  <span className="font-mono text-xs">{contactEmail}</span> dalam waktu &lt; 24 jam.
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center gap-3">
+                <div className="mt-7 flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <a
                     href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
                       `[${contactTopic}] Kolaborasi dari ${contactName}`,
                     )}&body=${encodeURIComponent(
                       `Halo Arga,\n\nNama: ${contactName}\nEmail: ${contactEmail}\nTopik: ${contactTopic}\n\n${contactMessage}`,
                     )}`}
-                    className={`inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 text-xs font-semibold transition-all duration-200 ${
+                    className={`inline-flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-xs font-semibold transition-all duration-200 sm:w-auto ${
                       isDark
                         ? "bg-[#7BB34E] text-[#0D160E] hover:bg-[#8CC45E]"
                         : "bg-[#1E3F23] text-[#F7FAF5] hover:bg-[#356E39]"
@@ -381,7 +384,7 @@ export function ContactsSection({
                   <button
                     type="button"
                     onClick={onResetContact}
-                    className={`inline-flex items-center gap-2 rounded-2xl border px-5 py-3.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`inline-flex w-full items-center justify-center gap-2 rounded-2xl border px-5 py-3.5 text-xs font-semibold transition-colors cursor-pointer sm:w-auto ${
                       isDark
                         ? "border-white/12 bg-white/[0.04] text-[#DCE6D9] hover:border-[#7BB34E]"
                         : "border-[#142016]/12 bg-white text-[#142016] hover:border-[#356E39]"
@@ -526,6 +529,20 @@ export function ContactsSection({
                   </div>
                 </div>
 
+                {/* Error Banner */}
+                {contactError && (
+                  <div
+                    role="alert"
+                    className={`mt-4 rounded-2xl border px-4 py-3 text-xs leading-relaxed ${
+                      isDark
+                        ? "border-red-500/30 bg-red-500/10 text-red-200"
+                        : "border-red-600/20 bg-red-50 text-red-800"
+                    }`}
+                  >
+                    {contactError}
+                  </div>
+                )}
+
                 {/* Submit Row */}
                 <div
                   className={`mt-6 flex flex-col justify-between gap-4 border-t pt-5 sm:flex-row sm:items-center ${
@@ -542,13 +559,14 @@ export function ContactsSection({
 
                   <button
                     type="submit"
-                    className={`group inline-flex items-center justify-center gap-2.5 rounded-2xl px-7 py-3.5 text-sm font-semibold tracking-tight transition-all duration-300 cursor-pointer ${
+                    disabled={contactSending}
+                    className={`group inline-flex w-full items-center justify-center gap-2.5 rounded-2xl px-7 py-3.5 text-sm font-semibold tracking-tight transition-all duration-300 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto ${
                       isDark
                         ? "bg-[#7BB34E] text-[#0D160E] shadow-[0_14px_34px_-10px_rgba(123,179,78,0.35)] hover:-translate-y-0.5 hover:bg-[#8CC45E]"
                         : "bg-[#1E3F23] text-[#F7FAF5] shadow-[0_16px_34px_-12px_rgba(30,63,35,0.4)] hover:-translate-y-0.5 hover:bg-[#356E39]"
                     }`}
                   >
-                    <span>Kirim Pesan</span>
+                    <span>{contactSending ? "Mengirim..." : "Kirim Pesan"}</span>
                     <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
                 </div>

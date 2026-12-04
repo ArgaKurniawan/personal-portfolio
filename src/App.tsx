@@ -30,6 +30,8 @@ export default function App() {
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactSending, setContactSending] = useState(false);
+  const [contactError, setContactError] = useState<string | null>(null);
 
   // Typewriter effect on role subtitle
   useEffect(() => {
@@ -130,16 +132,59 @@ export default function App() {
     setTimeout(() => setEmailCopied(false), 2400);
   };
 
-  const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) {
       return;
     }
-    setContactSubmitted(true);
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+    if (!accessKey) {
+      setContactError(
+        `Layanan kirim otomatis belum dikonfigurasi (VITE_WEB3FORMS_ACCESS_KEY). Silakan kirim langsung ke ${CONTACT_EMAIL}.`,
+      );
+      return;
+    }
+
+    setContactSending(true);
+    setContactError(null);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `[${contactTopic}] Pesan Portofolio dari ${contactName.trim()}`,
+          from_name: contactName.trim(),
+          name: contactName.trim(),
+          email: contactEmail.trim(),
+          topic: contactTopic,
+          message: contactMessage.trim(),
+        }),
+      });
+
+      const result = (await response.json()) as { success?: boolean; message?: string };
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Gagal mengirim pesan.");
+      }
+
+      setContactSubmitted(true);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Terjadi kesalahan saat mengirim pesan.";
+      setContactError(`${message} Silakan coba lagi atau kirim langsung ke ${CONTACT_EMAIL}.`);
+    } finally {
+      setContactSending(false);
+    }
   };
 
   const handleResetContactForm = () => {
     setContactSubmitted(false);
+    setContactError(null);
     setContactName("");
     setContactEmail("");
     setContactMessage("");
@@ -222,6 +267,8 @@ export default function App() {
         contactMessage={contactMessage}
         setContactMessage={setContactMessage}
         contactSubmitted={contactSubmitted}
+        contactSending={contactSending}
+        contactError={contactError}
         onSubmitContact={handleContactSubmit}
         onResetContact={handleResetContactForm}
         onNavigate={handleNavigate}

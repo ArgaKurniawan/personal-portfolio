@@ -169,4 +169,4 @@ export const CONTACT_TOPICS = [
   "Diskusi Lainnya",
 ] as const;
 
-export const CONTACT_EMAIL = "[argunaa33@gmail.com]";
+export const CONTACT_EMAIL = "argunaa33@gmail.com";

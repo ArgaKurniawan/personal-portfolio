@@ -20,7 +20,7 @@ export function Footer({ isDark, onNavigate }: FooterProps) {
         </span>
         <span className={isDark ? "text-white/20" : "text-[#142016]/20"}>•</span>
         <p className={`text-xs ${isDark ? "text-[#88998A]" : "text-[#5A6B5C]"}`}>
-          © 2025 Arga. Dirancang &amp; dibangun dengan ketelitian di Indonesia.
+          © 2026 Kurniawanargaa. Dirancang &amp; dibangun dengan ketelitian di Indonesia.
         </p>
       </div>
 
