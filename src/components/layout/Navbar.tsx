@@ -41,13 +41,12 @@ export function Navbar({
             e.preventDefault();
             onNavigate("Home");
           }}
-          className="group flex items-center gap-2.5"
+          className="group flex items-center text-base font-extrabold tracking-tight sm:text-lg"
         >
-          <img
-            src="/midorii1.png"
-            alt="Arga Portfolio Logo"
-            className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:h-9"
-          />
+          <span className="font-[var(--font-display)] tracking-[-0.03em]">
+            PORTFOLIO
+            <span className={isDark ? "text-[#7BB34E]" : "text-[#356E39]"}>.</span>
+          </span>
         </a>
 
         {/* Center Links */}
