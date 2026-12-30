@@ -398,8 +398,8 @@ export function ProjectsSection({
                 isDark ? "text-[#92A394]" : "text-[#556657]"
               }`}
             >
-              Tersedia lebih dari 20 repositori publik, komponen eksperimental, dan studi arsitektur
-              frontend di GitHub.
+              Jelajahi berbagai repositori proyek, komponen UI, serta eksplorasi kode frontend
+              lainnya langsung di GitHub.
             </p>
           </div>
         </div>
